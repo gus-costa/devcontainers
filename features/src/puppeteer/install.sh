@@ -55,11 +55,7 @@ apt-get install -y --no-install-recommends \
 apt-get clean
 rm -rf /var/lib/apt/lists/*
 
-TARGET_HOME=/home/${_REMOTE_USER}
-
-if [ "${_REMOTE_USER}" = "root" ]; then
-    TARGET_HOME=/root
-fi
+PUPPETEER_MCP_DIR=/opt/puppeteer-mcp
 
 TMP_DIR=/tmp/puppeteer-install
 mkdir -p $TMP_DIR
@@ -68,16 +64,53 @@ git clone --filter=blob:none --no-checkout https://github.com/modelcontextprotoc
 cd servers-archived
 git sparse-checkout set src/puppeteer tsconfig.json
 git checkout main
-cp -r src/puppeteer ${TARGET_HOME}/puppeteer-mcp
-cp tsconfig.json ${TARGET_HOME}/puppeteer-mcp/tsconfig-root.json
-chown -R ${_REMOTE_USER}:${_REMOTE_USER} ${TARGET_HOME}/puppeteer-mcp
-cd ${TARGET_HOME}/puppeteer-mcp
+cp -r src/puppeteer ${PUPPETEER_MCP_DIR}
+cp tsconfig.json ${PUPPETEER_MCP_DIR}/tsconfig-root.json
+cd ${PUPPETEER_MCP_DIR}
 rm -rf $TMP_DIR
 sed -i 's/..\/..\/tsconfig/.\/tsconfig-root/g' tsconfig.json
-# Install npm dependencies as dev user to avoid permission issues
-# See: specs/feature-puppeteer.md#puppeteer-mcp
-# Note: Using 'su -' for login shell to ensure full environment initialization
-su - ${_REMOTE_USER} -c "cd ${TARGET_HOME}/puppeteer-mcp && npm install"
+npm install
+
+# Configure Puppeteer as a managed MCP server for Claude Code
+MANAGED_MCP_DIR="/etc/claude-code"
+MANAGED_MCP_FILE="${MANAGED_MCP_DIR}/managed-mcp.json"
+mkdir -p "${MANAGED_MCP_DIR}"
+
+if [ -f "${MANAGED_MCP_FILE}" ]; then
+    # Merge puppeteer server into existing configuration
+    TMP_FILE=$(mktemp)
+    node -e "
+const fs = require('fs');
+const config = JSON.parse(fs.readFileSync('${MANAGED_MCP_FILE}', 'utf8'));
+config.mcpServers = config.mcpServers || {};
+config.mcpServers.puppeteer = {
+  type: 'stdio',
+  command: 'node',
+  args: ['${PUPPETEER_MCP_DIR}/dist/index.js'],
+  env: { PUPPETEER_LAUNCH_OPTIONS: JSON.stringify({ headless: true, args: ['--no-sandbox'] }), 'ALLOW_DANGEROUS': 'true'}
+};
+fs.writeFileSync('${TMP_FILE}', JSON.stringify(config, null, 2));
+"
+    mv "${TMP_FILE}" "${MANAGED_MCP_FILE}"
+else
+    cat > "${MANAGED_MCP_FILE}" <<MCPEOF
+{
+  "mcpServers": {
+    "puppeteer": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["${PUPPETEER_MCP_DIR}/dist/index.js"],
+      "env": {
+        "PUPPETEER_LAUNCH_OPTIONS": "{ \"headless\": true, \"args\": [\"--no-sandbox\"] }",
+        "ALLOW_DANGEROUS": "true"
+      }
+    }
+  }
+}
+MCPEOF
+fi
+
+echo "Claude Code managed MCP configuration written to ${MANAGED_MCP_FILE}"
 
 # Verify installation
 echo "Chromium $($CHROMIUM_PKG --version) installed successfully"
