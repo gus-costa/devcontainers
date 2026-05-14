@@ -4,6 +4,36 @@
 # Purpose: General-purpose development container with network isolation
 # enforced via iptables firewall routing all traffic through Squid proxy.
 
+ARG GIT_VERSION=2.54.0
+
+# =============================================================================
+# Git Build Stage
+# =============================================================================
+
+FROM debian:trixie-slim AS git-builder
+
+ARG GIT_VERSION
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    curl \
+    ca-certificates \
+    build-essential \
+    libssl-dev \
+    libcurl4-openssl-dev \
+    libexpat1-dev \
+    gettext \
+    && apt-get clean \
+    && rm -rf /var/lib/apt/lists/*
+
+# Checksums from https://mirrors.edge.kernel.org/pub/software/scm/git/sha256sums.asc
+RUN GIT_SHA256="45e8107643a44e3ce46f5665beb35af3932fb0d70017687905ab5d4e3aafa8eb" && \
+    curl -fsLo /tmp/git.tar.gz "https://mirrors.edge.kernel.org/pub/software/scm/git/git-${GIT_VERSION}.tar.gz" && \
+    echo "${GIT_SHA256}  /tmp/git.tar.gz" | sha256sum -c - && \
+    tar -xf /tmp/git.tar.gz -C /tmp && \
+    cd /tmp/git-${GIT_VERSION} && \
+    make prefix=/usr/local all && \
+    make prefix=/usr/local DESTDIR=/git-install install
+
 FROM debian:trixie-slim
 
 # =============================================================================
@@ -29,7 +59,6 @@ ENV LANG=en_US.UTF-8 \
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
     # Essential tools
-    git \
     vim \
     tmux \
     curl \
@@ -46,8 +75,13 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     locales \
     # Timezone support
     tzdata \
+    # Git runtime dependencies
+    libcurl4 \
+    libexpat1 \
     && apt-get clean \
     && rm -rf /var/lib/apt/lists/*
+
+COPY --from=git-builder /git-install /
 
 # Configure locale
 RUN sed -i '/en_US.UTF-8/s/^# //g' /etc/locale.gen && locale-gen
