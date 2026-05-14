@@ -4,7 +4,7 @@
 # Purpose: General-purpose development container with network isolation
 # enforced via iptables firewall routing all traffic through Squid proxy.
 
-FROM debian:bookworm-slim
+FROM debian:trixie-slim
 
 # =============================================================================
 # Arguments and Environment
