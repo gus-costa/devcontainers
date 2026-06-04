@@ -4,12 +4,24 @@
   "name": "Firewall",
   "description": "Enforces network isolation with iptables, blocking direct connections except to proxy.",
   "documentationURL": "https://github.com/gus-costa/devcontainers/tree/main/features/firewall",
-  "options": {},
+  "options": {
+    "proxyHost": {
+      "type": "string",
+      "default": "squid",
+      "description": "Hostname of the proxy that outbound traffic is allowed to reach."
+    },
+    "proxyPort": {
+      "type": "string",
+      "default": "3128",
+      "description": "Port of the proxy that outbound traffic is allowed to reach."
+    }
+  },
   "capAdd": [
     "NET_ADMIN",
     "NET_RAW"
   ],
   "containerEnv": {},
+  "postStartCommand": "sudo -E /usr/local/bin/init-firewall.sh",
 
   "installsAfter": [
     "ghcr.io/gus-costa/devcontainers/features/python:1",

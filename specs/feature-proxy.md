@@ -18,7 +18,7 @@ None.
 
 ## Purpose
 
-Configures the container to route all HTTP/HTTPS traffic through the Squid proxy and triggers firewall initialization at container start.
+Configures the container to route all HTTP/HTTPS traffic through an HTTP proxy by setting standard proxy environment variables. This feature handles routing only; network restriction (blocking direct connections) is owned by the separate firewall feature.
 
 ## Environment Variables
 
@@ -30,18 +30,11 @@ Sets proxy environment variables (both uppercase and lowercase for compatibility
 | `HTTPS_PROXY` / `https_proxy` | `http://squid:3128` |
 | `NO_PROXY` / `no_proxy` | `localhost,127.0.0.1` |
 
-## Post-Start Command
-
-Runs the firewall initialization script after container starts:
-```bash
-sudo -E /usr/local/bin/init-firewall.sh
-```
-
-The `-E` flag preserves environment variables so the firewall script can access proxy settings if needed.
-
 ## Dependencies
 
-Requires the firewall feature, which provides the `init-firewall.sh` script and iptables packages.
+None. This feature is self-contained and only sets environment variables.
+
+For complete network isolation, combine it with the firewall feature, which blocks direct connections and allows traffic only to the proxy. The features are independent and either can be used on its own.
 
 ## Usage
 
@@ -52,8 +45,6 @@ Requires the firewall feature, which provides the `init-firewall.sh` script and 
   }
 }
 ```
-
-This feature automatically pulls in the firewall feature as a dependency.
 
 ## Network Requirements
 

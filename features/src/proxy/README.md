@@ -1,7 +1,7 @@
 
 # Proxy (proxy)
 
-Routes all HTTP/HTTPS traffic through Squid proxy and initializes firewall at container start.
+Routes all HTTP/HTTPS traffic through an HTTP proxy via standard proxy environment variables.
 
 ## Example Usage
 

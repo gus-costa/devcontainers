@@ -12,12 +12,21 @@ set -e
 
 # =============================================================================
 # Configuration
-# Read from environment variables set by proxy feature, with defaults
-# See: specs/feature-proxy.md, specs/feature-firewall.md
+# The firewall owns its proxy target via /etc/firewall.env, written from the
+# feature's options at install time. This keeps the firewall self-contained and
+# independent of the proxy feature. If the proxy feature is also installed, its
+# PROXY_HOST/PROXY_PORT env vars are honored as an override.
+# See: specs/feature-firewall.md
 # =============================================================================
 
-SQUID_HOST="${PROXY_HOST:-squid}"
-SQUID_PORT="${PROXY_PORT:-3128}"
+# Load firewall-owned defaults (written by install.sh from feature options).
+if [ -f /etc/firewall.env ]; then
+    . /etc/firewall.env
+fi
+
+# Precedence: proxy feature env vars > firewall option defaults > hardcoded fallback.
+SQUID_HOST="${PROXY_HOST:-${FIREWALL_PROXY_HOST:-squid}}"
+SQUID_PORT="${PROXY_PORT:-${FIREWALL_PROXY_PORT:-3128}}"
 TEST_DOMAIN="github.com"
 
 echo "=== Initializing Firewall ==="

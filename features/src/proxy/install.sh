@@ -1,7 +1,6 @@
 #!/bin/bash
 # Proxy Feature Install Script
-# Configures environment variables to route traffic through Squid proxy.
-# Firewall initialization happens via postStartCommand (see devcontainer-feature.json).
+# Configures environment variables to route traffic through an HTTP proxy.
 # See: specs/feature-proxy.md
 
 set -e
@@ -12,4 +11,3 @@ set -e
 trap 'echo "Error: Proxy feature installation failed at line $LINENO: $BASH_COMMAND" >&2; exit 1' ERR
 
 # No installation needed - environment variables are set in devcontainer-feature.json
-# postStartCommand triggers firewall initialization: sudo -E /usr/local/bin/init-firewall.sh

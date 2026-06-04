@@ -2,7 +2,7 @@
   "id": "proxy",
   "version": "1.0.0",
   "name": "Proxy",
-  "description": "Routes all HTTP/HTTPS traffic through Squid proxy and initializes firewall at container start.",
+  "description": "Routes all HTTP/HTTPS traffic through an HTTP proxy via standard proxy environment variables.",
   "documentationURL": "https://github.com/gus-costa/devcontainers/tree/main/features/proxy",
   "containerEnv": {
     "PROXY_HOST": "squid",
@@ -13,9 +13,5 @@
     "https_proxy": "http://${PROXY_HOST}:${PROXY_PORT}",
     "NO_PROXY": "localhost,127.0.0.1",
     "no_proxy": "${NO_PROXY}"
-  },
-  "dependsOn": {
-    "ghcr.io/gus-costa/devcontainers/features/firewall:1": {}
-  },
-  "postStartCommand": "sudo -E /usr/local/bin/init-firewall.sh"
+  }
 }

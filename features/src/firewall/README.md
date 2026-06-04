@@ -15,6 +15,8 @@ Enforces network isolation with iptables, blocking direct connections except to 
 
 | Options Id | Description | Type | Default Value |
 |-----|-----|-----|-----|
+| proxyHost | Hostname of the proxy that outbound traffic is allowed to reach. | string | squid |
+| proxyPort | Port of the proxy that outbound traffic is allowed to reach. | string | 3128 |
 
 
 
