@@ -27,12 +27,14 @@ rm -rf /var/lib/apt/lists/*
 cp init-firewall.sh /usr/local/bin/
 chmod +x /usr/local/bin/init-firewall.sh
 
-# Bake the proxy target (from feature options) into the script's environment so
-# the firewall is self-contained and does not depend on the proxy feature.
+# Bake the proxy target and bypass endpoints (from feature options) into the
+# script's environment so the firewall is self-contained and does not depend on
+# the proxy feature.
 # See: specs/feature-firewall.md#installation
 cat > /etc/firewall.env <<EOF
 FIREWALL_PROXY_HOST=${PROXYHOST}
 FIREWALL_PROXY_PORT=${PROXYPORT}
+FIREWALL_BYPASS_ENDPOINTS=${BYPASSENDPOINTS}
 EOF
 chmod 0644 /etc/firewall.env
 

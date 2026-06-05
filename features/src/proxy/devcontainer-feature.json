@@ -1,6 +1,6 @@
 {
   "id": "proxy",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "name": "Proxy",
   "description": "Routes all HTTP/HTTPS traffic through an HTTP proxy via standard proxy environment variables.",
   "documentationURL": "https://github.com/gus-costa/devcontainers/tree/main/features/proxy",

@@ -107,6 +107,45 @@ echo "Squid IP: ${SQUID_IP}"
 echo "Allowing connections to Squid proxy..."
 iptables -A OUTPUT -p tcp -d ${SQUID_IP} --dport ${SQUID_PORT} -j ACCEPT
 
+# =============================================================================
+# Step 6b: Allow Direct Bypass Endpoints
+# Endpoints from the firewall feature's bypassEndpoints option are allowed
+# direct outbound connections, bypassing the proxy-only policy. The list is
+# read from /etc/firewall.env as FIREWALL_BYPASS_ENDPOINTS, a comma-separated
+# list of host:port entries (sourced at the top of this script).
+# See: specs/feature-firewall.md#bypass-endpoints
+# =============================================================================
+
+if [ -n "${FIREWALL_BYPASS_ENDPOINTS:-}" ]; then
+    echo "Configuring firewall bypass endpoints..."
+    # Split the comma-separated list and process each host:port entry.
+    IFS=',' read -ra BYPASS_ENTRIES <<< "${FIREWALL_BYPASS_ENDPOINTS}"
+    for ENTRY in "${BYPASS_ENTRIES[@]}"; do
+        # Trim surrounding whitespace.
+        ENTRY="$(echo "${ENTRY}" | xargs)"
+        [ -z "${ENTRY}" ] && continue
+
+        BYPASS_HOST="${ENTRY%:*}"
+        BYPASS_PORT="${ENTRY##*:}"
+
+        if [ -z "${BYPASS_HOST}" ] || [ -z "${BYPASS_PORT}" ] || [ "${BYPASS_HOST}" = "${ENTRY}" ]; then
+            echo "ERROR: Invalid bypass endpoint '${ENTRY}' (expected host:port)"
+            exit 1
+        fi
+
+        echo "Resolving bypass host '${BYPASS_HOST}'..."
+        BYPASS_IP=$(getent hosts "${BYPASS_HOST}" | awk '{ print $1 }' || true)
+
+        if [ -z "${BYPASS_IP}" ]; then
+            echo "ERROR: Could not resolve bypass host '${BYPASS_HOST}'"
+            exit 1
+        fi
+
+        echo "Allowing direct connection to ${BYPASS_HOST} (${BYPASS_IP}:${BYPASS_PORT})..."
+        iptables -A OUTPUT -p tcp -d "${BYPASS_IP}" --dport "${BYPASS_PORT}" -j ACCEPT
+    done
+fi
+
 # --- Wait for the proxy to be ready ---
 # echo "Waiting for squid-proxy to become available..."
 # while ! (</dev/tcp/squid-proxy/3128) &>/dev/null; do

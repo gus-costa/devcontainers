@@ -17,6 +17,7 @@ Enforces network isolation with iptables, blocking direct connections except to 
 |-----|-----|-----|-----|
 | proxyHost | Hostname of the proxy that outbound traffic is allowed to reach. | string | squid |
 | proxyPort | Port of the proxy that outbound traffic is allowed to reach. | string | 3128 |
+| bypassEndpoints | Comma-separated list of host:port endpoints to allow direct connections to, bypassing the proxy-only policy (e.g. mydb.proxy.rlwy.net:54321,cache.example.com:6379). | string | - |
 
 
 

@@ -1,0 +1,10 @@
+{
+    "firewall_bypass_endpoints": {
+        "image": "ghcr.io/gus-costa/devcontainers/base",
+        "features": {
+            "firewall": {
+                "bypassEndpoints": "mydb.proxy.rlwy.net:54321,cache.example.com:6379"
+            }
+        }
+    }
+}
