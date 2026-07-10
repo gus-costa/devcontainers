@@ -1,6 +1,6 @@
 {
   "id": "proxy",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "name": "Proxy",
   "description": "Routes all HTTP/HTTPS traffic through an HTTP proxy via standard proxy environment variables.",
   "documentationURL": "https://github.com/gus-costa/devcontainers/tree/main/features/proxy",
@@ -13,5 +13,12 @@
     "https_proxy": "http://${PROXY_HOST}:${PROXY_PORT}",
     "NO_PROXY": "localhost,127.0.0.1",
     "no_proxy": "${NO_PROXY}"
-  }
+  },
+  "installsAfter": [
+    "ghcr.io/gus-costa/devcontainers/features/python:1",
+    "ghcr.io/gus-costa/devcontainers/features/node:1",
+    "ghcr.io/gus-costa/devcontainers/features/claude:1",
+    "ghcr.io/gus-costa/devcontainers/features/puppeteer:1",
+    "ghcr.io/gus-costa/devcontainers/features/github:1"
+  ]
 }
