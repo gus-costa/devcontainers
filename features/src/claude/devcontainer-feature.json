@@ -1,6 +1,6 @@
 {
     "id": "claude",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "name": "Claude",
     "description": "Installs Claude Code CLI and VS Code extension with persistent configuration mounts.",
     "documentationURL": "https://github.com/gus-costa/devcontainers/tree/main/features/claude",
@@ -36,11 +36,6 @@
         {
             "source": "${localEnv:HOME}/.claude/hooks",
             "target": "/home/dev/.claude/hooks",
-            "type": "bind"
-        },
-        {
-            "source": "${localEnv:HOME}/.claude/settings.json",
-            "target": "/home/dev/.claude/settings.json",
             "type": "bind"
         },
         {

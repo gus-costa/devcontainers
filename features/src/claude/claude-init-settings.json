@@ -1,0 +1,60 @@
+{
+    "$schema": "https://json.schemastore.org/claude-code-settings.json",
+    "env": {
+        "CLAUDE_CODE_DISABLE_BUNDLED_SKILLS": "1",
+        "CLAUDE_CODE_DISABLE_FEEDBACK_SURVEY": "1",
+        "CLAUDE_CODE_ENABLE_TELEMETRY": "0",
+        "CLAUDE_CODE_SIMPLE_SYSTEM_PROMPT": "1",
+        "DISABLE_EXTRA_USAGE_COMMAND": "1",
+        "DISABLE_FEEDBACK_COMMAND": "1",
+        "DISABLE_INSTALL_GITHUB_APP_COMMAND": "1",
+        "DISABLE_TELEMETRY": "1",
+        "IS_DEMO": "1"
+    },
+    "attribution": {
+        "commit": "",
+        "pr": ""
+    },
+    "permissions": {
+        "allow": [
+            "Bash(npm run clean:*)",
+            "Bash(npm run build:*)",
+            "Bash(npm run)",
+            "Bash(npm test:*)",
+            "Bash(timeout:*)",
+            "Bash(head:*)",
+            "Bash(grep:*)",
+            "Bash(ng build:*)",
+            "Bash(npx ng test:*)",
+            "Bash(find:*)",
+            "Bash(npx ng build:*)",
+            "Bash(npm run test:*)",
+            "Bash(npx ng generate component:*)",
+            "Bash(ng test:*)",
+            "Bash(npx tsc:*)",
+            "Bash(npm run lint)",
+            "Bash(tail:*)",
+            "Bash(python -m pytest *)",
+            "Bash(xargs ls -ld)",
+            "Bash(xargs cat)",
+            "Bash(uv run pytest:*)",
+            "Bash(uv run ruff:*)"
+        ],
+        "deny": []
+    },
+    "model": "opus",
+    "workflowKeywordTriggerEnabled": false,
+    "statusLine": {
+        "type": "command",
+        "command": "~/.claude/statusline-command.sh"
+    },
+    "feedbackSurveyRate": 0,
+    "effortLevel": "high",
+    "promptSuggestionEnabled": false,
+    "awaySummaryEnabled": false,
+    "tui": "fullscreen",
+    "autoMemoryEnabled": false,
+    "skipDangerousModePermissionPrompt": true,
+    "useAutoModeDuringPlan": false,
+    "spinnerTipsEnabled": false
+}

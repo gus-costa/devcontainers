@@ -36,9 +36,9 @@ tar -C /usr/local -xzf go${VERSION}.linux-amd64.tar.gz
 # Clean up installer
 rm -f go${VERSION}.linux-amd64.tar.gz
 
-# Add go binaries to the path
-echo 'export PATH=$PATH:/usr/local/go/bin' > /etc/profile.d/go.sh
-echo 'export PATH=$PATH:/usr/local/go/bin' >> /etc/zsh/zshenv
+# Add go binaries and the user's go install bin dir to the path
+echo 'export PATH=$PATH:/usr/local/go/bin:$HOME/go/bin' > /etc/profile.d/go.sh
+echo 'export PATH=$PATH:/usr/local/go/bin:$HOME/go/bin' >> /etc/zsh/zshenv
 
 # Verify installation
 echo "Go \$(go version) installed successfully"

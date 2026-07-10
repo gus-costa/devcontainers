@@ -126,9 +126,16 @@ rm -rf $TMP_DIR
 # Note: Using 'su -' for login shell to ensure full environment initialization
 su - ${_REMOTE_USER} -c "npm config set prefix ~/.local && npm install -g @antfu/ni"
 
+# Enable pnpm and yarn via corepack (bundled with Node.js) and provision them
+# for the dev user so the versions are cached at build time.
+corepack enable
+su - ${_REMOTE_USER} -c "corepack prepare pnpm@latest yarn@stable --activate"
+
 mkdir -p /workspace/node_modules
 chown -R ${_REMOTE_USER}:${_REMOTE_USER} /workspace
 
 # Verify installation
 echo "Node.js $(node --version) installed successfully"
 echo "npm $(npm --version) installed successfully"
+su - ${_REMOTE_USER} -c 'echo "pnpm $(pnpm --version) installed successfully"'
+su - ${_REMOTE_USER} -c 'echo "yarn $(yarn --version) installed successfully"'

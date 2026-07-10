@@ -47,6 +47,15 @@ mkdir -p ${TARGET_HOME}/.claude
 # See: specs/feature-claude.md#installation
 cp claude-init-config.json ${TARGET_HOME}/.claude.json
 
+# Ship the feature's own Claude Code settings so the container does not depend
+# on the host's settings.json. The named volume mounted at .claude is seeded
+# from this file on first creation and stays container-owned thereafter.
+cp claude-init-settings.json ${TARGET_HOME}/.claude/settings.json
+
+# Ship the status line script referenced by settings.json
+cp statusline-command.sh ${TARGET_HOME}/.claude/statusline-command.sh
+chmod +x ${TARGET_HOME}/.claude/statusline-command.sh
+
 # Set ownership for both .claude directory and .claude.json file
 chown -R ${_REMOTE_USER}:${_REMOTE_USER} ${TARGET_HOME}/.claude
 chown ${_REMOTE_USER}:${_REMOTE_USER} ${TARGET_HOME}/.claude.json
