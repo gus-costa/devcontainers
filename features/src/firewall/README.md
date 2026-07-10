@@ -21,7 +21,6 @@ Enforces network isolation with iptables, blocking direct connections except to 
 
 
 
-
 ---
 
 _Note: This file was auto-generated from the [devcontainer-feature.json](https://github.com/gus-costa/devcontainers/blob/main/features/src/firewall/devcontainer-feature.json).  Add additional notes to a `NOTES.md`._
