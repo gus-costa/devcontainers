@@ -60,6 +60,11 @@ chmod +x ${TARGET_HOME}/.claude/statusline-command.sh
 chown -R ${_REMOTE_USER}:${_REMOTE_USER} ${TARGET_HOME}/.claude
 chown ${_REMOTE_USER}:${_REMOTE_USER} ${TARGET_HOME}/.claude.json
 
+# Ensure the native install location (~/.local/bin) is on PATH for all shells
+# so the `claude` binary is found without a manual PATH edit.
+echo 'export PATH="$HOME/.local/bin:$PATH"' > /etc/profile.d/local-bin.sh
+echo 'export PATH="$HOME/.local/bin:$PATH"' >> /etc/zsh/zshenv
+
 # Install Claude Code CLI via official installer (download-then-execute pattern)
 # See: specs/feature-claude.md#installation
 # Note: Claude installer script fetches latest version; checksum verification not practical
