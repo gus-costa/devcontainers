@@ -38,7 +38,7 @@ Automatically installs:
 Configures volumes and bind mounts to share Claude configuration from the host:
 
 **Volume:**
-- `claude-code-config` mounted at `/home/dev/.claude` for persistent data
+- `claude-code-config-${devcontainerId}` mounted at `/home/dev/.claude` for persistent data. The `${devcontainerId}` suffix scopes the volume to the dev container configuration it belongs to, so each project gets its own volume instead of sharing one across all instances.
 
 **Bind mounts from host `~/.claude/`:**
 - `CLAUDE.md` - Custom instructions

@@ -1,6 +1,6 @@
 {
     "id": "claude",
-    "version": "1.1.1",
+    "version": "1.2.0",
     "name": "Claude",
     "description": "Installs Claude Code CLI and VS Code extension with persistent configuration mounts.",
     "documentationURL": "https://github.com/gus-costa/devcontainers/tree/main/features/claude",
@@ -14,7 +14,7 @@
     },
     "mounts": [
         {
-            "source": "claude-code-config",
+            "source": "claude-code-config-${devcontainerId}",
             "target": "/home/dev/.claude",
             "type": "volume"
         },
