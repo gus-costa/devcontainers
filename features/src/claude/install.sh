@@ -56,6 +56,13 @@ cp claude-init-settings.json ${TARGET_HOME}/.claude/settings.json
 cp statusline-command.sh ${TARGET_HOME}/.claude/statusline-command.sh
 chmod +x ${TARGET_HOME}/.claude/statusline-command.sh
 
+# Ship the script that symlinks the container's default project-history
+# directory to the repo-local transcripts directory, invoked via
+# postStartCommand. Installed to /usr/local/bin (rather than ~/.claude)
+# since it needs no per-user ownership.
+cp claude-link-project-history.sh /usr/local/bin/claude-link-project-history.sh
+chmod +x /usr/local/bin/claude-link-project-history.sh
+
 # Set ownership for both .claude directory and .claude.json file
 chown -R ${_REMOTE_USER}:${_REMOTE_USER} ${TARGET_HOME}/.claude
 chown ${_REMOTE_USER}:${_REMOTE_USER} ${TARGET_HOME}/.claude.json

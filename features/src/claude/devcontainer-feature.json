@@ -44,6 +44,9 @@
             "type": "bind"
         }
     ],
-    "containerEnv": {},
+    "containerEnv": {
+        "CLAUDE_CONTAINER_WORKSPACE_FOLDER": "${containerWorkspaceFolder}"
+    },
+    "postStartCommand": "/usr/local/bin/claude-link-project-history.sh",
     "installsAfter": []
 }
