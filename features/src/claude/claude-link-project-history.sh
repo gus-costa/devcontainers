@@ -14,7 +14,12 @@
 # transcripts directory, so a container Claude Code without the wrapper still
 # ends up writing into the same place as the host.
 #
-# Run via postStartCommand so it re-links on every container start.
+# Run via postStartCommand so it re-links on every container start. The
+# container workspace folder is taken from the working directory: devcontainer
+# lifecycle commands run from the workspace folder root. It can be overridden
+# with CLAUDE_CONTAINER_WORKSPACE_FOLDER for manual runs. (Feature metadata
+# can't set that env var from ${containerWorkspaceFolder} - that substitution
+# isn't resolved inside a feature's containerEnv - hence deriving it here.)
 
 set -euo pipefail
 
@@ -22,12 +27,9 @@ sanitize() {
     printf '%s' "$1" | sed -E 's/[^a-zA-Z0-9]/-/g'
 }
 
-if [ -z "${CLAUDE_CONTAINER_WORKSPACE_FOLDER:-}" ]; then
-    echo "claude-link-project-history: CLAUDE_CONTAINER_WORKSPACE_FOLDER not set, skipping" >&2
-    exit 0
-fi
+WORKSPACE_FOLDER="${CLAUDE_CONTAINER_WORKSPACE_FOLDER:-$PWD}"
 
-CONTAINER_SANITIZED="$(sanitize "$CLAUDE_CONTAINER_WORKSPACE_FOLDER")"
+CONTAINER_SANITIZED="$(sanitize "$WORKSPACE_FOLDER")"
 
 # Claude Code truncates names longer than 200 chars and appends a content
 # hash we can't reproduce here. Bail out rather than link to the wrong
@@ -37,7 +39,7 @@ if [ ${#CONTAINER_SANITIZED} -gt 200 ]; then
     exit 0
 fi
 
-TRANSCRIPTS_DIR="$CLAUDE_CONTAINER_WORKSPACE_FOLDER/.claude/transcripts"
+TRANSCRIPTS_DIR="$WORKSPACE_FOLDER/.claude/transcripts"
 LINK="$HOME/.claude/projects/$CONTAINER_SANITIZED"
 
 mkdir -p "$TRANSCRIPTS_DIR"

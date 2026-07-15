@@ -56,10 +56,9 @@ Configures volumes and bind mounts to share Claude configuration from the host:
 
 The host's Claude Code install uses a wrapper that stores session transcripts at `<cwd>/.claude/transcripts` (inside the repo) instead of Claude Code's default `~/.claude/projects/<name>`. Since that directory is part of the workspace, it's already shared into the container via the top-level `workspaceMount` bind mount - no additional mount is needed for it.
 
-Claude Code's default (unwrapped) transcript location is still `~/.claude/projects/<name>`, where `<name>` is the absolute working directory with every non-alphanumeric character (`[^a-zA-Z0-9]`) replaced by `-` (paths sanitizing to more than 200 chars are truncated and given a hashed suffix instead). To make sure a container-side Claude Code - wrapped or not - ends up writing to the same repo-local transcripts directory as the host, the feature:
+Claude Code's default (unwrapped) transcript location is still `~/.claude/projects/<name>`, where `<name>` is the absolute working directory with every non-alphanumeric character (`[^a-zA-Z0-9]`) replaced by `-` (paths sanitizing to more than 200 chars are truncated and given a hashed suffix instead). To make sure a container-side Claude Code - wrapped or not - ends up writing to the same repo-local transcripts directory as the host, the feature runs `claude-link-project-history.sh` as `postStartCommand` on every container start. It takes the container workspace path from its working directory (lifecycle commands run from the workspace folder root; `CLAUDE_CONTAINER_WORKSPACE_FOLDER` can override it for manual runs), sanitizes that path with the same algorithm Claude Code uses, then symlinks `~/.claude/projects/<name>` to `<containerWorkspaceFolder>/.claude/transcripts`.
 
-1. Exposes the container workspace path as `CLAUDE_CONTAINER_WORKSPACE_FOLDER` via `containerEnv`.
-2. Runs `claude-link-project-history.sh` as `postStartCommand` on every container start. It sanitizes that path with the same algorithm Claude Code uses, then symlinks `~/.claude/projects/<name>` to `<containerWorkspaceFolder>/.claude/transcripts`.
+Note: the workspace path can't be passed via `containerEnv` from `${containerWorkspaceFolder}` - that substitution variable is not resolved inside a feature's metadata (only `${devcontainerId}` and `${localEnv:*}` are), so it's derived at runtime instead.
 
 ## Usage
 

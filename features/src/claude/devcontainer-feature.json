@@ -1,6 +1,6 @@
 {
     "id": "claude",
-    "version": "1.2.0",
+    "version": "1.2.1",
     "name": "Claude",
     "description": "Installs Claude Code CLI and VS Code extension with persistent configuration mounts.",
     "documentationURL": "https://github.com/gus-costa/devcontainers/tree/main/features/claude",
@@ -44,9 +44,6 @@
             "type": "bind"
         }
     ],
-    "containerEnv": {
-        "CLAUDE_CONTAINER_WORKSPACE_FOLDER": "${containerWorkspaceFolder}"
-    },
     "postStartCommand": "/usr/local/bin/claude-link-project-history.sh",
     "installsAfter": []
 }
