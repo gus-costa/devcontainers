@@ -17,6 +17,11 @@ if ! command -v curl &> /dev/null; then
     PACKAGES_TO_INSTALL+=(curl)
 fi
 
+# jq is used by statusline-command.sh and claude-accept-trust-dialog.sh
+if ! command -v jq &> /dev/null; then
+    PACKAGES_TO_INSTALL+=(jq)
+fi
+
 # ca-certificates is harder to check, but we can check if the cert directory exists
 if [ ! -d "/etc/ssl/certs" ] || [ -z "$(ls -A /etc/ssl/certs)" ]; then
     PACKAGES_TO_INSTALL+=(ca-certificates)
@@ -62,6 +67,12 @@ chmod +x ${TARGET_HOME}/.claude/statusline-command.sh
 # since it needs no per-user ownership.
 cp claude-link-project-history.sh /usr/local/bin/claude-link-project-history.sh
 chmod +x /usr/local/bin/claude-link-project-history.sh
+
+# Ship the script that marks the container workspace as trusted in ~/.claude.json,
+# invoked via postStartCommand. Installed to /usr/local/bin (rather than ~/.claude)
+# since it needs no per-user ownership.
+cp claude-accept-trust-dialog.sh /usr/local/bin/claude-accept-trust-dialog.sh
+chmod +x /usr/local/bin/claude-accept-trust-dialog.sh
 
 # Set ownership for both .claude directory and .claude.json file
 chown -R ${_REMOTE_USER}:${_REMOTE_USER} ${TARGET_HOME}/.claude

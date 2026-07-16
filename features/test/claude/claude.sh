@@ -37,6 +37,10 @@ check "claude-config-auto-compact" jq -e '.autoCompactEnabled == false' /home/de
 # Verify onboarding completed
 check "claude-config-onboarding" jq -e '.hasCompletedOnboarding == true' /home/dev/.claude.json
 
+# Verify the trust-dialog script marks the given workspace as trusted.
+# Invoked directly here since the features test harness does not run postStartCommand.
+check "claude-trust-dialog" bash -c "CLAUDE_CONTAINER_WORKSPACE_FOLDER=/workspaces/test /usr/local/bin/claude-accept-trust-dialog.sh && jq -e '.projects[\"/workspaces/test\"].hasTrustDialogAccepted == true' \$HOME/.claude.json"
+
 # =============================================================================
 # Test Directory Structure
 # See: specs/feature-claude.md#mounts

@@ -8,6 +8,7 @@
 
 ```
 features/claude/
+├── claude-accept-trust-dialog.sh
 ├── claude-init-config.json
 ├── claude-init-settings.json
 ├── claude-link-project-history.sh
@@ -59,6 +60,12 @@ The host's Claude Code install uses a wrapper that stores session transcripts at
 Claude Code's default (unwrapped) transcript location is still `~/.claude/projects/<name>`, where `<name>` is the absolute working directory with every non-alphanumeric character (`[^a-zA-Z0-9]`) replaced by `-` (paths sanitizing to more than 200 chars are truncated and given a hashed suffix instead). To make sure a container-side Claude Code - wrapped or not - ends up writing to the same repo-local transcripts directory as the host, the feature runs `claude-link-project-history.sh` as `postStartCommand` on every container start. It takes the container workspace path from its working directory (lifecycle commands run from the workspace folder root; `CLAUDE_CONTAINER_WORKSPACE_FOLDER` can override it for manual runs), sanitizes that path with the same algorithm Claude Code uses, then symlinks `~/.claude/projects/<name>` to `<containerWorkspaceFolder>/.claude/transcripts`.
 
 Note: the workspace path can't be passed via `containerEnv` from `${containerWorkspaceFolder}` - that substitution variable is not resolved inside a feature's metadata (only `${devcontainerId}` and `${localEnv:*}` are), so it's derived at runtime instead.
+
+## Trust Dialog
+
+Claude Code shows a "Do you trust the files in this folder?" dialog the first time it launches in a directory. The feature suppresses it by setting `projects["<containerWorkspaceFolder>"].hasTrustDialogAccepted` to `true` in `~/.claude.json`, where the key is the absolute workspace path.
+
+That path isn't known at install time (same `${containerWorkspaceFolder}` limitation as project history sync above), so `claude-accept-trust-dialog.sh` runs as `postStartCommand` on every container start. It derives the workspace path from its working directory (overridable via `CLAUDE_CONTAINER_WORKSPACE_FOLDER`) and merges the flag into `~/.claude.json` with `jq`, preserving existing content. The merge is idempotent.
 
 ## Usage
 
