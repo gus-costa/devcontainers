@@ -67,7 +67,8 @@ predefined option (see [Environment Variables](#environment-variables)).
 - `POWERLEVEL9K_DISABLE_GITSTATUS=true`
 
 **Timezone:**
-- Inherited from the host by bind-mounting `/etc/localtime` read-only (see [Volumes](#volumes)). Works on macOS and Linux hosts, which do not export a `TZ` environment variable. Unlike `initializeCommand`/`runArgs`, `mounts` is preserved in the published image's metadata label, so image consumers inherit the host timezone too. glibc reads `/etc/localtime` directly; the installed `tzdata` provides the zoneinfo database.
+- Inherited from the host by bind-mounting `/etc/localtime` read-only (see [Volumes](#volumes)). Works on macOS and Linux hosts, which do not export a `TZ` environment variable. Unlike `initializeCommand`/`runArgs`, `mounts` is preserved in the published image's metadata label, so image consumers inherit the host timezone too. glibc-based tools (e.g. `date`) read `/etc/localtime` directly; the installed `tzdata` provides the zoneinfo database.
+- `TZ` - set by the shell env file (`~/.local/bin/env`, sourced by all shells) for tools that need a zone name rather than the raw `/etc/localtime` file. Node/ICU-based tools such as Claude Code ignore `/etc/localtime` and default to UTC unless `TZ` is set. The IANA name cannot be recovered inside the container (it lives only in the host's `/etc/localtime` symlink, and byte-matching the zoneinfo DB is unreliable across differing host/container tzdata versions), so the current whole-hour UTC offset - read reliably via glibc - is mapped to an `Etc/GMT±N` name that ICU accepts (e.g. `America/Sao_Paulo` → `Etc/GMT+3`). Re-evaluated per shell, so it tracks the host's DST season. A pre-existing `TZ` is respected; half-hour offsets fall back to the glibc default (UTC for Node/ICU).
 
 **Container identification:**
 - `DEVCONTAINER=true`

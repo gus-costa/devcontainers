@@ -9,3 +9,30 @@ case ":${PATH}:" in
         export PATH="$HOME/.local/bin:$PATH"
         ;;
 esac
+
+# Derive TZ from the host timezone for tools that need a zone name rather than
+# reading /etc/localtime directly like glibc does. The host's /etc/localtime is
+# bind-mounted (see devcontainer.json), but its IANA name cannot be recovered
+# from the file (the name lives only in the host symlink, and byte-matching the
+# zoneinfo DB is unreliable across tzdata versions). Node/ICU - which Claude
+# Code runs on - ignores /etc/localtime and needs TZ set, so map the current
+# whole-hour UTC offset (read reliably via glibc) to an Etc/GMT+-N name that ICU
+# accepts. Evaluated per shell, so it follows the host's DST season. Respects a
+# TZ that is already set; half-hour offsets are left to the glibc default.
+if [ -z "${TZ:-}" ] && [ -e /etc/localtime ]; then
+    _off=$(date +%z 2>/dev/null)
+    case "$_off" in
+        [+-][0-9][0-9]00)
+            _h=$(( 10#${_off#[+-]} / 100 ))
+            if [ "$_h" -eq 0 ]; then
+                export TZ="Etc/UTC"
+            elif [ "${_off%????}" = "-" ]; then
+                # POSIX Etc/GMT sign is inverted: UTC-03:00 => Etc/GMT+3
+                export TZ="Etc/GMT+$_h"
+            else
+                export TZ="Etc/GMT-$_h"
+            fi
+            ;;
+    esac
+    unset _off _h
+fi

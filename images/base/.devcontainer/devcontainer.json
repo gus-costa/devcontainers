@@ -11,7 +11,8 @@
   // read-only. This works on macOS and Linux hosts (neither exports a TZ
   // environment variable) and, unlike initializeCommand/runArgs, is preserved
   // in the published image's metadata label. glibc reads /etc/localtime
-  // directly; the installed tzdata provides the zoneinfo database.
+  // directly; the shell env file derives TZ from it for Node/ICU-based tools
+  // (e.g. Claude Code) that need a zone name. tzdata provides the zoneinfo DB.
   "mounts": [
     "source=/etc/localtime,target=/etc/localtime,type=bind,readonly",
     "source=devcontainer-bashhistory-${devcontainerId},target=/home/dev/.local/share/history,type=volume"

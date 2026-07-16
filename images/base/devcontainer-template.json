@@ -1,6 +1,6 @@
 {
   "id": "base",
-  "version": "1.2.3",
+  "version": "1.2.4",
   "name": "Base Development Container",
   "description": "General-purpose development container with network isolation via Squid proxy and iptables firewall.",
   "documentationURL": "https://github.com/gus-costa/devcontainers",
