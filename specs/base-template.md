@@ -23,9 +23,10 @@ Debian bookworm-slim
 
 ## Options
 
-| Option | Type | Default | Description |
-|--------|------|---------|-------------|
-| `timezone` | string | `UTC` | Container timezone (e.g., America/New_York, Europe/London) |
+None.
+
+The timezone is inherited from the host at runtime rather than being a
+predefined option (see [Environment Variables](#environment-variables)).
 
 ## Installed Packages
 
@@ -65,6 +66,9 @@ Debian bookworm-slim
 - `SHELL=/bin/zsh`
 - `POWERLEVEL9K_DISABLE_GITSTATUS=true`
 
+**Timezone:**
+- `TZ=${localEnv:TZ:UTC}` - inherited from the host's `TZ` at container start, falling back to `UTC` when the host does not export it. Resolved by glibc via the installed `tzdata`.
+
 **Container identification:**
 - `DEVCONTAINER=true`
 
@@ -72,10 +76,7 @@ Debian bookworm-slim
 
 | Argument | Default | Description |
 |----------|---------|-------------|
-| `TIMEZONE` | `UTC` | Container timezone (maps to `TZ` build arg in devcontainer.json) |
 | `FZF_VERSION` | `0.67.0` | fzf version to install |
-
-**Note**: The Dockerfile uses `TIMEZONE` as the arg name, but when using with devcontainer.json, pass it as `TZ` in the build args.
 
 ## Volumes
 

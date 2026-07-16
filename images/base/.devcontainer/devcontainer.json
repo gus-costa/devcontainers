@@ -4,10 +4,13 @@
 
   "name": "Base Development Container",
   "build": {
-    "dockerfile": "Dockerfile",
-    "args": {
-      "TZ": "${localEnv:TZ:UTC}"
-    }
+    "dockerfile": "Dockerfile"
+  },
+
+  // Inherit the host's timezone at runtime, falling back to UTC when the
+  // host does not export TZ. Resolved by glibc via the installed tzdata.
+  "containerEnv": {
+    "TZ": "${localEnv:TZ:UTC}"
   },
 
   "mounts": [

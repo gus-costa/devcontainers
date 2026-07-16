@@ -41,7 +41,6 @@ FROM debian:trixie-slim
 # See: specs/base-template.md#environment-variables
 # =============================================================================
 
-ARG TIMEZONE=UTC
 ARG FZF_VERSION=0.67.0
 ARG DELTA_VERSION=0.18.2
 
@@ -86,8 +85,8 @@ COPY --from=git-builder /git-install /
 # Configure locale
 RUN sed -i '/en_US.UTF-8/s/^# //g' /etc/locale.gen && locale-gen
 
-# Configure timezone
-RUN ln -snf /usr/share/zoneinfo/${TIMEZONE} /etc/localtime && echo ${TIMEZONE} > /etc/timezone
+# Timezone is inherited from the host at runtime via the TZ environment
+# variable (see devcontainer.json); tzdata provides the zoneinfo database.
 
 # =============================================================================
 # User Configuration
