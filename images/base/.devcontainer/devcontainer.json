@@ -7,13 +7,13 @@
     "dockerfile": "Dockerfile"
   },
 
-  // Inherit the host's timezone at runtime, falling back to UTC when the
-  // host does not export TZ. Resolved by glibc via the installed tzdata.
-  "containerEnv": {
-    "TZ": "${localEnv:TZ:UTC}"
-  },
-
+  // Inherit the host's timezone by bind-mounting the host's /etc/localtime
+  // read-only. This works on macOS and Linux hosts (neither exports a TZ
+  // environment variable) and, unlike initializeCommand/runArgs, is preserved
+  // in the published image's metadata label. glibc reads /etc/localtime
+  // directly; the installed tzdata provides the zoneinfo database.
   "mounts": [
+    "source=/etc/localtime,target=/etc/localtime,type=bind,readonly",
     "source=devcontainer-bashhistory-${devcontainerId},target=/home/dev/.local/share/history,type=volume"
   ],
 

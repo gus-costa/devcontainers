@@ -67,7 +67,7 @@ predefined option (see [Environment Variables](#environment-variables)).
 - `POWERLEVEL9K_DISABLE_GITSTATUS=true`
 
 **Timezone:**
-- `TZ=${localEnv:TZ:UTC}` - inherited from the host's `TZ` at container start, falling back to `UTC` when the host does not export it. Resolved by glibc via the installed `tzdata`.
+- Inherited from the host by bind-mounting `/etc/localtime` read-only (see [Volumes](#volumes)). Works on macOS and Linux hosts, which do not export a `TZ` environment variable. Unlike `initializeCommand`/`runArgs`, `mounts` is preserved in the published image's metadata label, so image consumers inherit the host timezone too. glibc reads `/etc/localtime` directly; the installed `tzdata` provides the zoneinfo database.
 
 **Container identification:**
 - `DEVCONTAINER=true`
@@ -81,6 +81,7 @@ predefined option (see [Environment Variables](#environment-variables)).
 ## Volumes
 
 - Shell history persistence (`/home/dev/.local/share/history`) - stores both bash and zsh history
+- Host timezone bind mount (`/etc/localtime`, read-only) - inherits the host's timezone
 
 ## devcontainer.json
 
