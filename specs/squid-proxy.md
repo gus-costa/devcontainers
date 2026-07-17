@@ -42,6 +42,7 @@ The `squid.conf` uses ACLs (Access Control Lists):
 | GitHub | .github.com, .githubusercontent.com |
 | npm | registry.npmjs.org |
 | Python/uv | .pypi.org, .pythonhosted.org |
+| Rust | static.rust-lang.org, .crates.io |
 | Claude | api.anthropic.com, sentry.io, statsig.anthropic.com, statsig.com, platform.claude.com |
 | VS Code | main.vscode-cdn.net, .vscode-unpkg.net, marketplace.visualstudio.com, .gallery.vsassets.io, .gallerycdn.vsassets.io |
 

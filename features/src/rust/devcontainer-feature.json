@@ -1,0 +1,23 @@
+{
+    "id": "rust",
+    "version": "1.0.0",
+    "name": "Rust",
+    "description": "Installs Rust toolchain via rustup with native build dependencies",
+    "documentationURL": "https://github.com/gus-costa/devcontainers/tree/main/features/rust",
+    "options": {
+        "version": {
+            "type": "string",
+            "default": "stable",
+            "description": "Default toolchain to install (e.g., stable, 1.92.0). Projects with a rust-toolchain.toml auto-install their pinned toolchain on first build."
+        }
+    },
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "rust-lang.rust-analyzer"
+            ]
+        }
+    },
+    "containerEnv": {},
+    "installsAfter": []
+}

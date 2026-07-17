@@ -28,6 +28,8 @@ Installable capabilities that extend the base template.
 |---------|---------|
 | `node` | Node.js runtime with npm |
 | `python` | Python runtime with uv |
+| `go` | Go runtime |
+| `rust` | Rust toolchain via rustup with native build dependencies |
 | `puppeteer` | Headless browser automation |
 | `claude` | Claude Code CLI and configuration |
 | `github` | GitHub CLI (gh) |

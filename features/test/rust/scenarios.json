@@ -1,0 +1,10 @@
+{
+    "rust": {
+        "image": "ghcr.io/gus-costa/devcontainers/base",
+        "features": {
+            "rust": {
+                "version": "1.92.0"
+            }
+        }
+    }
+}

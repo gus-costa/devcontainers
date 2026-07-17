@@ -17,6 +17,10 @@ test/
 │   ├── python.sh
 │   ├── scenarios.json
 │   └── test.sh
+├── rust/
+│   ├── rust.sh
+│   ├── scenarios.json
+│   └── test.sh
 ├── puppeteer/
 │   ├── puppeteer.sh
 │   ├── scenarios.json
@@ -62,6 +66,13 @@ Files in `test/python/`:
 - `test.sh` - Default feature tests (no options)
 - `python.sh` - Scenario-specific tests
 - `scenarios.json` - Version configuration tests (e.g., Python 3.13)
+
+### Rust Feature
+
+Files in `test/rust/`:
+- `test.sh` - Default feature tests (toolchain, native build dependencies, cargo build)
+- `rust.sh` - Scenario-specific tests
+- `scenarios.json` - Version configuration tests (e.g., Rust 1.92.0)
 
 ### Puppeteer Feature
 
