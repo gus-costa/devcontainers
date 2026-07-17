@@ -67,6 +67,8 @@ chmod +x ${TARGET_HOME}/.claude/statusline-command.sh
 # since it needs no per-user ownership.
 cp claude-link-project-history.sh /usr/local/bin/claude-link-project-history.sh
 chmod +x /usr/local/bin/claude-link-project-history.sh
+mkdir -p ${TARGET_HOME}/.config/git
+echo "**/.claude/transcripts/" > ${TARGET_HOME}/.config/git/ignore
 
 # Ship the script that marks the container workspace as trusted in ~/.claude.json,
 # invoked via postStartCommand. Installed to /usr/local/bin (rather than ~/.claude)
